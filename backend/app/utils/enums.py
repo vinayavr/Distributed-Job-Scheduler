@@ -1,0 +1,9 @@
+UserRole
+WorkerStatus
+QueueStatus
+QueuePriority
+JobStatus
+JobKind
+RetryStrategy
+ExecutionStatus
+LogLevel
