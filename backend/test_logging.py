@@ -4,8 +4,12 @@ configure_logging()
 
 logger = get_logger(__name__)
 
-logger.info("Application started")
+logger.debug("Debug message")
 
-logger.warning("Warning test")
+logger.info("Information message")
 
-logger.error("Error test")
+logger.warning("Warning message")
+
+logger.error("Error message")
+
+logger.critical("Critical message")
