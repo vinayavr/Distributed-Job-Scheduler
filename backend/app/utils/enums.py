@@ -6,9 +6,13 @@ class QueueStatus(str, Enum):
     PAUSED = "PAUSED"
     ARCHIVED = "ARCHIVED"
 
-
+class ExecutionStatus(str, Enum):
+    CLAIMED = "CLAIMED"
+    RUNNING = "RUNNING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    
 class JobStatus(str, Enum):
-    PENDING = "PENDING"
     SCHEDULED = "SCHEDULED"
     QUEUED = "QUEUED"
     CLAIMED = "CLAIMED"
@@ -16,8 +20,9 @@ class JobStatus(str, Enum):
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
     RETRYING = "RETRYING"
-    DEAD_LETTERED = "DEAD_LETTERED"
+    CANCELLED = "CANCELLED"
     ORPHANED = "ORPHANED"
+    DEAD_LETTERED = "DEAD_LETTERED"
 
 
 class RetryStrategy(str, Enum):
@@ -27,18 +32,14 @@ class RetryStrategy(str, Enum):
 
 
 class WorkerStatus(str, Enum):
-    IDLE = "IDLE"
     ACTIVE = "ACTIVE"
-    STOPPING = "STOPPING"
+    DRAINING = "DRAINING"
     OFFLINE = "OFFLINE"
 
 
 class ScheduleType(str, Enum):
-    IMMEDIATE = "IMMEDIATE"
-    DELAYED = "DELAYED"
     ONE_SHOT = "ONE_SHOT"
     RECURRING = "RECURRING"
-    BATCH = "BATCH"
 
 
 class BatchStatus(str, Enum):
@@ -47,10 +48,11 @@ class BatchStatus(str, Enum):
     PARTIALLY_FAILED = "PARTIALLY_FAILED"
 
 
-class Role(str, Enum):
+class MemberRole(str, Enum):
     OWNER = "OWNER"
     ADMIN = "ADMIN"
     VIEWER = "VIEWER"
+    MEMBER = "MEMBER"
 
 
 class LogLevel(str, Enum):
@@ -59,3 +61,9 @@ class LogLevel(str, Enum):
     ERROR = "ERROR"
     DEBUG = "DEBUG"
     CRITICAL = "CRITICAL"
+
+class OrganizationRole(str, Enum):
+    OWNER = "OWNER"
+    ADMIN = "ADMIN"
+    MEMBER = "MEMBER"
+    VIEWER = "VIEWER"
